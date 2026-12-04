@@ -11,6 +11,7 @@ import edu.upc.dsa.eetaclife.api.StudentProfileSource;
 import edu.upc.dsa.eetaclife.models.User;
 import edu.upc.dsa.eetaclife.session.SessionStore;
 import edu.upc.dsa.eetaclife.ui.StudentStats;
+import edu.upc.dsa.eetaclife.game.UnityGameLauncher;
 import retrofit2.Call;
 
 public class InicioActivity extends AppCompatActivity {
@@ -31,9 +32,15 @@ public class InicioActivity extends AppCompatActivity {
 
         findViewById(R.id.btnGoToTienda).setOnClickListener(v ->
                 startActivity(new Intent(this, TiendaActivity.class)));
+
         findViewById(R.id.btnGoToPerfil).setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class)));
-        findViewById(R.id.btnLogout).setOnClickListener(v -> SessionStore.signOut(this));
+
+        findViewById(R.id.btnGoToGame).setOnClickListener(v ->
+                UnityGameLauncher.open(this));
+
+        findViewById(R.id.btnLogout).setOnClickListener(v ->
+                SessionStore.signOut(this));
     }
 
     @Override

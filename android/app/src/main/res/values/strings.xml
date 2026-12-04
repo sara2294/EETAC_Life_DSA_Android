@@ -17,6 +17,8 @@
     <string name="home_shortcuts">Quick shortcuts</string>
     <string name="go_shop">Go to cafeteria</string>
     <string name="go_profile">View my profile</string>
+    <string name="go_game">Play game</string>
+    <string name="game_unavailable">The game is not available in this version of the app.</string>
 
     <string name="stats_ects_label">ECTS</string>
     <string name="stats_energy_label">Energy</string>
