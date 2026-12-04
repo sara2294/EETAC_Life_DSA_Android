@@ -43,15 +43,50 @@ can still be compiled and used without the game.
 
 ## Testing
 
-The integrated Unity runtime was successfully tested
-on a physical Redmi 12 (ARM64).
+The integrated Unity runtime has been successfully tested on:
 
-Android emulators are not officially supported by Unity.
-A physical Android device is recommended for testing.
+- Physical Redmi 12 (ARM64).
+- Pixel 8 Android emulator (Android 16, API 36).
 
-Build command from the android directory:
+### Recommended Android emulator
 
-./gradlew.bat :app:assembleDebug --no-configuration-cache
+| Setting | Value |
+|---|---|
+| Device | Pixel 8 |
+| Android version | Android 16 |
+| API Level | 36 |
+| System Image | Google APIs x86_64 |
+| Translated ABI | arm64-v8a |
+| CPU cores | 4 |
+| RAM | 4 GB |
+| Graphics acceleration | Hardware |
 
-Full login-to-game navigation on the physical device
-remains pending until the backend is available.
+The Pixel 7 emulator running Android 14 (API 34)
+failed to load the native Unity libraries.
+
+Android emulators are not officially supported by Unity,
+but the Pixel 8 configuration has been validated through
+a direct launch of the integrated Unity runtime.
+
+### Build
+
+From the android directory:
+
+```powershell
+.\gradlew.bat :app:assembleDebug --no-configuration-cache
+```
+
+### Emulator installation
+
+Install the APK using the ARM64 ABI:
+
+```powershell
+adb -e install -r --abi arm64-v8a app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Validation status
+
+- Android and Unity compilation: successful.
+- Unity runtime on physical device: successful.
+- Unity runtime on Pixel 8 emulator: successful.
+- Full login-to-game navigation: pending backend availability.
