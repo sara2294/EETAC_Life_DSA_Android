@@ -2,6 +2,7 @@ package edu.upc.dsa.eetaclife;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -20,6 +21,7 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etUsername, etPassword;
     private Button btnLogin, btnGoToRegister, btnForgotPassword;
+    private View loadingOverlay;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,12 +33,28 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         btnGoToRegister = findViewById(R.id.btnGoToRegister);
         btnForgotPassword = findViewById(R.id.btnForgotPassword);
+        loadingOverlay = findViewById(R.id.loadingOverlay);
 
         btnLogin.setOnClickListener(v -> loginUser());
         btnGoToRegister.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
         btnForgotPassword.setOnClickListener(v ->
-                Toast.makeText(this, "Contacta con soporte / Próximamente", Toast.LENGTH_SHORT).show());
+                Toast.makeText(this, "Contact support / Coming soon", Toast.LENGTH_SHORT).show());
+    }
+
+    private void setLoading(boolean loading) {
+        if (loadingOverlay != null) {
+            loadingOverlay.setVisibility(loading ? View.VISIBLE : View.GONE);
+        }
+        if (btnLogin != null) {
+            btnLogin.setEnabled(!loading);
+        }
+        if (btnGoToRegister != null) {
+            btnGoToRegister.setEnabled(!loading);
+        }
+        if (btnForgotPassword != null) {
+            btnForgotPassword.setEnabled(!loading);
+        }
     }
 
     private void loginUser() {
@@ -44,33 +62,36 @@ public class LoginActivity extends AppCompatActivity {
         String password = etPassword.getText().toString().trim();
 
         if (username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Rellena usuario y contraseña", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Fill in username and password", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        setLoading(true);
         Credentials credentials = new Credentials(username, password);
         RetrofitClient.getApiService().loginUser(credentials).enqueue(new Callback<AuthResponse>() {
             @Override
             public void onResponse(Call<AuthResponse> call, Response<AuthResponse> response) {
+                setLoading(false);
                 if (response.isSuccessful() && response.body() != null) {
                     SessionStore.saveToken(LoginActivity.this, response.body().getToken());
                     Toast.makeText(LoginActivity.this,
-                            "¡Bienvenido, " + username + "!", Toast.LENGTH_SHORT).show();
+                            "Welcome, " + username + "!", Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(LoginActivity.this, InicioActivity.class));
                     finish();
                 } else if (response.code() == 401 || response.code() == 404) {
                     Toast.makeText(LoginActivity.this,
-                            "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show();
+                            "Invalid username or password", Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(LoginActivity.this,
-                            "Error del servidor: " + response.code(), Toast.LENGTH_SHORT).show();
+                            "Server error: " + response.code(), Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onFailure(Call<AuthResponse> call, Throwable error) {
+                setLoading(false);
                 Toast.makeText(LoginActivity.this,
-                        "Sin conexión con el servidor: " + error.getMessage(),
+                        "No connection to the server: " + error.getMessage(),
                         Toast.LENGTH_LONG).show();
             }
         });
