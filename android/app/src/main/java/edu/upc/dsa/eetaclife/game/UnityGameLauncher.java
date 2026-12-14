@@ -8,20 +8,23 @@ import android.widget.Toast;
 import edu.upc.dsa.eetaclife.R;
 
 /**
- * Opens the optional Unity runtime without a
- * compile-time dependency on its classes.
+ * Opens the standalone Unity application
+ * through an explicit Android Intent.
  */
 public final class UnityGameLauncher {
 
+    private static final String UNITY_PACKAGE =
+            "edu.upc.dsa.eetaclife.game";
+
     private static final String UNITY_ACTIVITY =
-            "com.unity3d.player.UnityPlayerGameActivity";
+            "com.unity3d.player.UnityPlayerActivity";
 
     private UnityGameLauncher() {
     }
 
     public static void open(Activity activity) {
         Intent intent = new Intent()
-                .setClassName(activity, UNITY_ACTIVITY);
+                .setClassName(UNITY_PACKAGE, UNITY_ACTIVITY);
 
         try {
             activity.startActivity(intent);
