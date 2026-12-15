@@ -33,6 +33,9 @@ public class InicioActivity extends AppCompatActivity {
         findViewById(R.id.btnGoToTienda).setOnClickListener(v ->
                 startActivity(new Intent(this, TiendaActivity.class)));
 
+        findViewById(R.id.btnGoToEventos).setOnClickListener(v ->
+                startActivity(new Intent(this, EventosActivity.class)));
+
         findViewById(R.id.btnGoToPerfil).setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class)));
 
