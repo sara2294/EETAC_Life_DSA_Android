@@ -125,6 +125,18 @@
                     <include
                         android:id="@+id/statsPerfil"
                         layout="@layout/view_student_stats" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGoToBadges"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="20dp"
+                        android:text="See badges"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/eetac_primary"
+                        app:cornerRadius="12dp" />
 
                 </LinearLayout>
             </LinearLayout>

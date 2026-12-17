@@ -6,6 +6,7 @@ import edu.upc.dsa.eetaclife.models.AuthResponse;
 import edu.upc.dsa.eetaclife.models.CafeteriaItem;
 import edu.upc.dsa.eetaclife.models.CafeteriaOrder;
 import edu.upc.dsa.eetaclife.models.Credentials;
+import edu.upc.dsa.eetaclife.models.Badge;
 import edu.upc.dsa.eetaclife.models.User;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -13,6 +14,8 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
+
 
 public interface EetacApiService {
     @POST("api/estudiants/registre")
@@ -32,4 +35,8 @@ public interface EetacApiService {
 
     @POST("api/cafeteria/compres")
     Call<User> buyCafeteriaItem(@Header("Authorization") String bearerToken, @Body CafeteriaOrder order);
+
+    //afegim nova ruta de la api
+    @GET("user/{userId}/badges")
+    Call<List<Badge>> getUserBadges(@Path("userId") String userId);
 }
