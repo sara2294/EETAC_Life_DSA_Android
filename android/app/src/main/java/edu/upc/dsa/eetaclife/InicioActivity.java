@@ -39,6 +39,9 @@ public class InicioActivity extends AppCompatActivity {
         findViewById(R.id.btnGoToGame).setOnClickListener(v ->
                 UnityGameLauncher.open(this));
 
+        findViewById(R.id.btnGoToQuestion).setOnClickListener(v ->
+                startActivity(new Intent(this, QuestionActivity.class)));
+
         findViewById(R.id.btnLogout).setOnClickListener(v ->
                 SessionStore.signOut(this));
     }

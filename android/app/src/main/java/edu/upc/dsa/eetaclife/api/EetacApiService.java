@@ -6,6 +6,7 @@ import edu.upc.dsa.eetaclife.models.AuthResponse;
 import edu.upc.dsa.eetaclife.models.CafeteriaItem;
 import edu.upc.dsa.eetaclife.models.CafeteriaOrder;
 import edu.upc.dsa.eetaclife.models.Credentials;
+import edu.upc.dsa.eetaclife.models.Question;
 import edu.upc.dsa.eetaclife.models.User;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -32,4 +33,7 @@ public interface EetacApiService {
 
     @POST("api/cafeteria/compres")
     Call<User> buyCafeteriaItem(@Header("Authorization") String bearerToken, @Body CafeteriaOrder order);
+
+    @POST("question")
+    Call<Question> sendQuestion(@Body Question question);
 }
