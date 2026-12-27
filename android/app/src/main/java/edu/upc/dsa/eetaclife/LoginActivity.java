@@ -73,7 +73,20 @@ public class LoginActivity extends AppCompatActivity {
             public void onResponse(Call<AuthResponse> call, Response<AuthResponse> response) {
                 setLoading(false);
                 if (response.isSuccessful() && response.body() != null) {
-                    SessionStore.saveToken(LoginActivity.this, response.body().getToken());
+                    AuthResponse auth = response.body();
+
+                    if (auth.getToken() == null || auth.getToken().isEmpty()
+                            || auth.getUser() == null
+                            || auth.getUser().getIdUser() == null
+                            || auth.getUser().getIdUser().isEmpty()) {
+
+                        Toast.makeText(LoginActivity.this,
+                                "Invalid server response", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    SessionStore.saveToken(LoginActivity.this, auth.getToken());
+                    SessionStore.saveUserId(LoginActivity.this, auth.getUser().getIdUser());
                     Toast.makeText(LoginActivity.this,
                             "Welcome, " + username + "!", Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(LoginActivity.this, InicioActivity.class));

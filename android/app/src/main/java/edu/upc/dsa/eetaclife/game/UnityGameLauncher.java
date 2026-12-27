@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.widget.Toast;
-
+import edu.upc.dsa.eetaclife.session.SessionStore;
 import edu.upc.dsa.eetaclife.R;
 
 /**
@@ -23,8 +23,21 @@ public final class UnityGameLauncher {
     }
 
     public static void open(Activity activity) {
+        String idUser = SessionStore.getUserId(activity);
+
+        if (idUser == null || idUser.isEmpty()) {
+            Toast.makeText(
+                    activity,
+                    "User session not found",
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
         Intent intent = new Intent()
                 .setClassName(UNITY_PACKAGE, UNITY_ACTIVITY);
+
+        intent.putExtra("userId", idUser);
 
         try {
             activity.startActivity(intent);
