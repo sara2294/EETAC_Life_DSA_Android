@@ -22,7 +22,7 @@ public class SplashActivity extends AppCompatActivity {
             String token = prefs.getString("token", null);
             String idUser = prefs.getString("idUser", null);
 
-            if ((token != null && !token.isEmpty()) || (idUser != null && !idUser.isEmpty())) {
+            if ((token != null && !token.isEmpty()) && (idUser != null && !idUser.isEmpty())) {
                 startActivity(new Intent(SplashActivity.this, InicioActivity.class));
             } else {
                 startActivity(new Intent(SplashActivity.this, LoginActivity.class));
