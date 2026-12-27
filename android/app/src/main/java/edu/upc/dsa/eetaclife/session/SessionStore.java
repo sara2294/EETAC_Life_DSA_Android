@@ -31,4 +31,14 @@ public final class SessionStore {
         activity.startActivity(intent);
         activity.finish();
     }
+
+    public static void saveUserId(Context context, String idUser) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit().putString("idUser", idUser).apply();
+    }
+
+    public static String getUserId(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString("idUser", null);
+    }
 }
