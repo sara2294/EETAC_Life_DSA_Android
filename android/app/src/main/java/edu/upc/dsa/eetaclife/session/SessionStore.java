@@ -17,9 +17,13 @@ public final class SessionStore {
                 .edit().putString("token", token).apply();
     }
 
-    public static String authorizationHeader(Context context) {
-        String token = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    public static String getToken(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getString("token", null);
+    }
+
+    public static String authorizationHeader(Context context) {
+        String token = getToken(context);
         return token == null || token.isEmpty() ? null : "Bearer " + token;
     }
 
