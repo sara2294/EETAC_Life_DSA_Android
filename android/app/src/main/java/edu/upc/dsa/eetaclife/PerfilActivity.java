@@ -1,5 +1,6 @@
 package edu.upc.dsa.eetaclife;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -34,6 +35,8 @@ public class PerfilActivity extends AppCompatActivity {
         content = findViewById(R.id.perfilContent);
 
         findViewById(R.id.btnPerfilBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnGoToBadges).setOnClickListener(v ->
+                startActivity(new Intent(this, BadgesActivity.class)));
     }
 
     @Override

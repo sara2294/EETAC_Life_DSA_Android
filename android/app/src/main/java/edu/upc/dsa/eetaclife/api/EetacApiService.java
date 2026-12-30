@@ -2,6 +2,9 @@ package edu.upc.dsa.eetaclife.api;
 
 import java.util.List;
 
+import edu.upc.dsa.eetaclife.models.*;
+
+
 import edu.upc.dsa.eetaclife.models.AuthResponse;
 import edu.upc.dsa.eetaclife.models.CafeteriaItem;
 import edu.upc.dsa.eetaclife.models.CafeteriaOrder;
@@ -13,6 +16,7 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
 
 public interface EetacApiService {
     @POST("api/estudiants/registre")
@@ -32,4 +36,13 @@ public interface EetacApiService {
 
     @POST("api/cafeteria/compres")
     Call<User> buyCafeteriaItem(@Header("Authorization") String bearerToken, @Body CafeteriaOrder order);
+
+    @GET("user/badges/catalog")
+    Call<List<Badge>> getBadgesCatalog();
+
+    @GET("user/me/badges")
+    Call<List<Badge>> getMyBadges(@Header("Authorization") String authHeader);
+
+    @GET("user/{userId}/badges")
+    Call<List<Badge>> getUserBadges(@Path("userId") String userId);
 }
