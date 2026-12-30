@@ -24,8 +24,9 @@ public final class UnityGameLauncher {
 
     public static void open(Activity activity) {
         String idUser = SessionStore.getUserId(activity);
+        String token = SessionStore.getToken(activity);
 
-        if (idUser == null || idUser.isEmpty()) {
+        if (idUser == null || idUser.isEmpty() || token == null || token.isEmpty()) {
             Toast.makeText(
                     activity,
                     "User session not found",
@@ -38,6 +39,7 @@ public final class UnityGameLauncher {
                 .setClassName(UNITY_PACKAGE, UNITY_ACTIVITY);
 
         intent.putExtra("userId", idUser);
+        intent.putExtra("token", token);
 
         try {
             activity.startActivity(intent);

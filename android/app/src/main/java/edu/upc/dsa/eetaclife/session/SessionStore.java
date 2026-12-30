@@ -41,4 +41,8 @@ public final class SessionStore {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getString("idUser", null);
     }
+    public static String getToken(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString("token", null);
+    }
 }
