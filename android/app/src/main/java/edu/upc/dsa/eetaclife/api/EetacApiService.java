@@ -45,4 +45,7 @@ public interface EetacApiService {
 
     @GET("user/{userId}/badges")
     Call<List<Badge>> getUserBadges(@Path("userId") String userId);
+
+    @GET("api/estudiants/ranking")
+    Call<List<RankingDTO>> getRanking();
 }
